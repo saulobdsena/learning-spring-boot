@@ -54,6 +54,7 @@ public class FilterTaskAuth extends OncePerRequestFilter {
                         //Validate password
                         BCrypt.Result passwordVerify = BCrypt.verifyer().verify(userPassword.toCharArray(), user.getPassword());
                         if (passwordVerify.verified) {
+                            request.setAttribute("userID", user.getId());
                             filterChain.doFilter(request, response);
                         } else {
                             response.sendError(HttpServletResponse.SC_UNAUTHORIZED);
