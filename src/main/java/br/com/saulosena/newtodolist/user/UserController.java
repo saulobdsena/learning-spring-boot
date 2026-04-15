@@ -24,20 +24,20 @@ public class UserController {
     //Creating a new user
     @PostMapping("/")
     public ResponseEntity create(@RequestBody UserModel userModel){
-        var user = this.userRepository.findByUsername(userModel.getUsername());
+        UserModel user = this.userRepository.findByUsername(userModel.getUsername());
         if(user != null){
 
             // Return error mensager and HTTP Status Code
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("This user already exists");
         }
 
-
-       var passwordHashred = BCrypt.withDefaults()
+        //Encrypting the password
+       String passwordHashred = BCrypt.withDefaults()
                .hashToString(12, userModel.getPassword().toCharArray());
 
         userModel.setPassword(passwordHashred);
 
-        var userCreated = this.userRepository.save(userModel);
+        UserModel userCreated = this.userRepository.save(userModel);
         //HTTP Status Code created
         return ResponseEntity.status(HttpStatus.CREATED).body(userCreated);
     }

@@ -15,7 +15,9 @@ public class TaskController {
 
     @PostMapping("/")
     public TaskModel create(@RequestBody TaskModel taskModel){
-        var task = this.taksRepository.save(taskModel);
+
+        System.out.println("Arrived in controller");
+        TaskModel task = this.taksRepository.save(taskModel);
         return taskModel;
     }
 }
